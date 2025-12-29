@@ -1,0 +1,81 @@
+{
+  "tasks": [
+    {
+      "id": "task-1",
+      "description": "Set up project structure, tooling config, and database layer (SQLAlchemy models + async session factory)",
+      "files": [
+        "backend/pyproject.toml",
+        "backend/mypy.ini",
+        "backend/app/models.py",
+        "backend/app/database.py",
+        "docker-compose.yml"
+      ],
+      "test_file": "tests/unit/test_task_1_setup.py",
+      "architecture_file": "architecture/task-1.md"
+    },
+    {
+      "id": "task-2",
+      "description": "Implement LLM digest pipeline (OpenAI prompt chain) and all Pydantic request/response schemas",
+      "files": [
+        "backend/app/llm.py",
+        "backend/app/schemas.py"
+      ],
+      "test_file": "tests/unit/test_task_2_llm.py",
+      "architecture_file": "architecture/task-2.md"
+    },
+    {
+      "id": "task-3",
+      "description": "Implement FastAPI application with POST /articles, GET /digests, GET /digests/{id} and idempotent URL deduplication",
+      "files": [
+        "backend/app/main.py",
+        "backend/app/routers/articles.py"
+      ],
+      "test_file": "tests/unit/test_task_3_api.py",
+      "architecture_file": "architecture/task-3.md"
+    },
+    {
+      "id": "task-4",
+      "description": "Write pytest+httpx integration tests, add backend Dockerfile, and configure GitHub Actions CI pipeline",
+      "files": [
+        "backend/tests/test_api.py",
+        "backend/Dockerfile",
+        ".github/workflows/ci.yml"
+      ],
+      "test_file": "tests/unit/test_task_4_ci.py",
+      "architecture_file": "architecture/task-4.md"
+    },
+    {
+      "id": "task-5",
+      "description": "Scaffold React 18 + TypeScript + Vite frontend with DigestCard, FilterBar, DetailDrawer, and useDigests hook",
+      "files": [
+        "frontend/package.json",
+        "frontend/index.html",
+        "frontend/vite.config.ts",
+        "frontend/src/main.tsx",
+        "frontend/src/App.tsx",
+        "frontend/src/components/DigestCard.tsx",
+        "frontend/src/components/FilterBar.tsx",
+        "frontend/src/components/DetailDrawer.tsx",
+        "frontend/src/hooks/useDigests.ts"
+      ],
+      "test_file": "tests/unit/test_task_5_frontend.ts",
+      "architecture_file": "architecture/task-5.md"
+    },
+    {
+      "id": "task-6",
+      "description": "Complete Docker Compose with frontend service, add .env.example, and write five Architecture Decision Records",
+      "files": [
+        "docker-compose.yml",
+        "frontend/Dockerfile",
+        ".env.example",
+        "docs/decisions/ADR-001-monolith-over-microservices.md",
+        "docs/decisions/ADR-002-vite-react-over-nextjs.md",
+        "docs/decisions/ADR-003-rest-over-graphql.md",
+        "docs/decisions/ADR-004-compose-over-kubernetes.md",
+        "docs/decisions/ADR-005-python-over-golang.md"
+      ],
+      "test_file": "tests/unit/test_task_6_docker.py",
+      "architecture_file": "architecture/task-6.md"
+    }
+  ]
+}
