@@ -1,0 +1,14 @@
+{
+  "manifests": [
+    {
+      "path": "backend/pyproject.toml",
+      "type": "pip",
+      "directory": "backend"
+    },
+    {
+      "path": "frontend/package.json",
+      "type": "npm",
+      "directory": "frontend"
+    }
+  ]
+}
