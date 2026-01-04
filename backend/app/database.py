@@ -13,10 +13,19 @@ from sqlalchemy.ext.asyncio import (
 
 from app.models import Base
 
-DATABASE_URL: str = os.environ.get(
+_raw_url: str = os.environ.get(
     "DATABASE_URL",
     "postgresql+asyncpg://cliniq:cliniq@localhost:5432/cliniq",
 )
+
+# Normalize dialect: Supabase/Heroku use "postgres://" which SQLAlchemy
+# does not recognise.  Convert to the async driver form.
+if _raw_url.startswith("postgres://"):
+    DATABASE_URL = _raw_url.replace("postgres://", "postgresql+asyncpg://", 1)
+elif _raw_url.startswith("postgresql://"):
+    DATABASE_URL = _raw_url.replace("postgresql://", "postgresql+asyncpg://", 1)
+else:
+    DATABASE_URL = _raw_url
 
 engine: AsyncEngine = create_async_engine(DATABASE_URL, echo=False)
 
